@@ -225,6 +225,15 @@ foreach my $filepath (@files) {
         $fileinfo->{'anime_name_romaji'} = $fileinfo->{'anime_name_english'};
     }
     $newname =~ s/\%orginal_name\%/$filename/xmsig;
+    # %filename_number%: Use the leading episode number if available
+    if ( $filename =~ /^(\d+)/xms ) {
+        my $num = $1;
+        $newname =~ s/\%filename_number\%/$num/xmsig;
+    }
+    else {
+        my $ep = $fileinfo->{'episode'} // '';
+        $newname =~ s/\%filename_number\%/$ep/xmsig;
+    }
     while ( $newname =~ /\%([^\%]+)\%/ ) {
         my $key = $1;
         if ( defined $fileinfo->{$key} ) {
@@ -315,16 +324,17 @@ Options:
 	--debug		Debug mode.
 
 Format vars:
-	\%fid\%, \%aid\%, \%eid\%, \%gid\%, \%lid\%, \%status\%, \%size\%, \%ed2k\%, 
-	\%md5\%, \%sha1\%, \%crc32\%, \%lang_dub\%, \%lang_sub\%, \%quaility\%, \%source\%, 
-	\%audio_codec\%, \%audio_bitrate\%, \%video_codec\%, \%video_bitrate\%,
-	\%resolution\%, \%filetype\%, \%length\%, \%description\%, \%group\%, 
-	\%group_short\%, \%episode\%, \%episode_name\%, \%episode_name_romaji\%,
-	\%episode_name_kanji\%, \%episode_total\%, \%episode_last\%, \%anime_year\%,
-	\%anime_type\%, \%anime_name_romaji\%, \%anime_name_kanji\%, 
-	\%anime_name_english\%, \%anime_name_other\%, \%anime_name_short\%, 
-	\%anime_synonyms\%, \%anime_category\%, \%version\%, \%censored\%,
-	\%orginal_name\%
+    \%fid\%, \%aid\%, \%eid\%, \%gid\%, \%lid\%, \%status\%, \%size\%,
+    \%ed2k\%, \%md5\%, \%sha1\%, \%crc32\%, \%lang_dub\%, \%lang_sub\%,
+    \%quaility\%, \%source\%, \%audio_codec\%, \%audio_bitrate\%,
+    \%video_codec\%, \%video_bitrate\%, \%resolution\%, \%filetype\%,
+    \%length\%, \%description\%, \%group\%, \%group_short\%, \%episode\%,
+    \%filename_number\%, \%episode_name\%, \%episode_name_romaji\%,
+    \%episode_name_kanji\%, \%episode_total\%, \%episode_last\%,
+    \%anime_year\%, \%anime_type\%, \%anime_name_romaji\%,
+    \%anime_name_kanji\%, \%anime_name_english\%, \%anime_name_other\%,
+    \%anime_name_short\%, \%anime_synonyms\%, \%anime_category\%, \%version\%,
+    \%censored\%, \%orginal_name\%
 
 Note:
 Directories on the command line are scanned recursivly. Files are renamed in the same directory.
